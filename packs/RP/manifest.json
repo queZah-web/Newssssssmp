@@ -1,0 +1,26 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "pack.name",
+    "description": "pack.description",
+    "uuid": "c384f2cc-89e7-4275-9f6b-2d9541d0be59",
+    "version": [0, 1, 0],
+    "min_engine_version": [1, 26, 70]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "680fe1f1-bcf4-45c6-a3ca-5acf3a96fc9e",
+      "version": [0, 1, 0]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "cadb8718-9ea3-4930-acba-141f77e3d2af",
+      "version": [0, 1, 0]
+    }
+  ],
+  "metadata": {
+    "authors": ["Dimensional Trader Team"]
+  }
+}

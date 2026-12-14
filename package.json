@@ -1,0 +1,30 @@
+{
+  "name": "dimensional-trader",
+  "version": "0.1.0",
+  "private": true,
+  "description": "DIMENSIONAL TRADER - Minecraft Bedrock multiverse trading expansion (behavior + resource packs).",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "art": "tsx tools/art/generate.ts",
+    "lang": "tsx tools/lang.ts",
+    "bundle": "tsx tools/build.ts --bundle-only",
+    "build": "tsx tools/build.ts",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "lint": "tsx tools/lint/run.ts",
+    "test": "tsx --test tests/*.test.ts",
+    "check": "npm run typecheck && npm test && npm run build"
+  },
+  "devDependencies": {
+    "@minecraft/common": "1.3.0",
+    "@minecraft/server": "2.12.0",
+    "@minecraft/server-ui": "2.4.0",
+    "@types/node": "^22.10.0",
+    "esbuild": "0.28.2",
+    "fflate": "0.8.4",
+    "tsx": "4.23.16",
+    "typescript": "5.9.3"
+  }
+}
