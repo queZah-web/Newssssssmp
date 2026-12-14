@@ -16,6 +16,8 @@ export interface PlayerSettings {
   compact: boolean;
   /** Ask for confirmation before spending. */
   confirm: boolean;
+  /** Use the vanilla form look (fallback if another pack overrides the form UI). */
+  classic: boolean;
 }
 
 export const DEFAULT_SETTINGS: Readonly<PlayerSettings> = {
@@ -26,6 +28,24 @@ export const DEFAULT_SETTINGS: Readonly<PlayerSettings> = {
   sounds: true,
   compact: false,
   confirm: true,
+  classic: false,
+};
+
+/** Lifetime counters shown on the trading profile. */
+export interface PlayerStats {
+  transfersSent: number;
+  transfersReceived: number;
+  creditsSent: number;
+  creditsReceived: number;
+  feesPaid: number;
+}
+
+export const EMPTY_STATS: Readonly<PlayerStats> = {
+  transfersSent: 0,
+  transfersReceived: 0,
+  creditsSent: 0,
+  creditsReceived: 0,
+  feesPaid: 0,
 };
 
 export interface PlayerProfile extends VersionedDoc {
@@ -36,6 +56,7 @@ export interface PlayerProfile extends VersionedDoc {
   joins: number;
   flags: { starter?: boolean; terminal?: boolean };
   settings: PlayerSettings;
+  stats: PlayerStats;
 }
 
 export const ProfileType: DocType<PlayerProfile> = {
@@ -50,6 +71,7 @@ export const ProfileType: DocType<PlayerProfile> = {
     joins: 0,
     flags: {},
     settings: { ...DEFAULT_SETTINGS },
+    stats: { ...EMPTY_STATS },
   }),
 };
 
@@ -112,6 +134,20 @@ export class PlayerRepo {
       const e = doc.p[id];
       if (e) e[1] = now;
     });
+  }
+
+  stats(id: string): Readonly<PlayerStats> {
+    return { ...EMPTY_STATS, ...this.profile(id).stats };
+  }
+
+  /** Adds to lifetime counters (flushed with the caller's transaction). */
+  bumpStats(id: string, delta: Partial<PlayerStats>): void {
+    this.store.update(ProfileType, id, (p) => {
+      const s = { ...EMPTY_STATS, ...p.stats };
+      for (const [k, v] of Object.entries(delta) as Array<[keyof PlayerStats, number]>) s[k] += v;
+      p.stats = s;
+    });
+    this.store.flush([[ProfileType, id]]);
   }
 
   setFlag(id: string, flag: keyof PlayerProfile["flags"], value: boolean): void {

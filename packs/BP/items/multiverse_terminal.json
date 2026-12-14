@@ -1,0 +1,32 @@
+{
+  "format_version": "1.26.70",
+  "minecraft:item": {
+    "description": {
+      "identifier": "dt:multiverse_terminal",
+      "menu_category": {
+        "category": "equipment"
+      }
+    },
+    "components": {
+      "minecraft:icon": "dt_multiverse_terminal",
+      "minecraft:display_name": {
+        "value": "item.dt:multiverse_terminal"
+      },
+      "minecraft:max_stack_size": 1,
+      "minecraft:rarity": "rare",
+      "minecraft:glint": false,
+      "minecraft:hand_equipped": false,
+      "minecraft:cooldown": {
+        "category": "dt:terminal",
+        "duration": 0.5,
+        "type": "use"
+      },
+      "minecraft:tags": {
+        "tags": [
+          "dt:terminal"
+        ]
+      },
+      "dt:terminal": {}
+    }
+  }
+}

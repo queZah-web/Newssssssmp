@@ -1,0 +1,28 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "dt:multiverse_terminal"
+    },
+    "tags": ["crafting_table"],
+    "pattern": [
+      "IGI",
+      "ARA",
+      "III"
+    ],
+    "key": {
+      "I": { "item": "minecraft:iron_ingot" },
+      "G": { "item": "minecraft:glass_pane" },
+      "A": { "item": "minecraft:amethyst_shard" },
+      "R": { "item": "minecraft:redstone" }
+    },
+    "unlock": [
+      { "item": "minecraft:amethyst_shard" },
+      { "item": "minecraft:iron_ingot" }
+    ],
+    "result": {
+      "item": "dt:multiverse_terminal",
+      "count": 1
+    }
+  }
+}

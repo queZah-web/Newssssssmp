@@ -1,7 +1,7 @@
 /**
  * DIMENSIONAL TRADER - build pipeline.
  *
- *   npm run build          full build: art -> lang -> bundle -> validate -> package (.mcaddon)
+ *   npm run build          full build: art -> ui -> lang -> bundle -> validate -> package (.mcaddon)
  *   npm run bundle         script bundle only (fast iteration)
  *
  * Output:
@@ -17,6 +17,7 @@ import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { generateArt } from "./art/generate.ts";
 import { generateLang } from "./lang.ts";
+import { generateUI } from "./ui/generate.ts";
 import { runLint } from "./lint/run.ts";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -131,6 +132,9 @@ async function main(): Promise<void> {
     const n = generateArt(join(PACKS, "RP"), join(PACKS, "BP"));
     console.log(`  ${n} images written`);
   }
+  step("Generating JSON UI (forms skin, HUD)");
+  const uiFiles = generateUI(join(PACKS, "RP"));
+  console.log(`  ${uiFiles.length} files -> packs/RP/ui`);
   step("Generating language files");
   const keys = generateLang(join(PACKS, "RP", "texts"));
   console.log(`  ${keys} keys -> packs/RP/texts/en_US.lang`);

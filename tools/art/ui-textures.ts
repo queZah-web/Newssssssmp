@@ -286,6 +286,21 @@ export function uiTextures(): Record<string, UITexture> {
       nineslice: [7, 6, 6, 6],
     };
   });
+  // neutral toast background; the tone is shown by a tinted accent bar + icon drawn by the UI
+  out.toast_bg = {
+    canvas: panel({
+      w: 32,
+      h: 24,
+      radius: 3,
+      top: T("#121E33", 0.94),
+      bottom: T("#0A111E", 0.94),
+      border: T("#2A4A78"),
+      highlight: T(TOKENS.cyan, 0.18),
+    }),
+    nineslice: [6, 6, 6, 6],
+  };
+  // pure white 4x4: tinted at runtime with the JSON UI "color" property (rarity strips, tone bars)
+  out.white = { canvas: new Canvas(4, 4).fill(T("#FFFFFF")) };
   out.badge = {
     canvas: panel({ w: 16, h: 16, radius: 7, top: T("#FF6B78"), bottom: T("#E23A4A"), border: T("#9E1C2B") }),
     nineslice: 7,
@@ -302,6 +317,34 @@ export function uiTextures(): Record<string, UITexture> {
       return c.roundCorners(2);
     })(),
     nineslice: 2,
+  };
+  // scrollbar: thin dark rail + cyan handle (replaces vanilla grey ScrollRail/ScrollHandle)
+  out.scroll_track = {
+    canvas: (() => {
+      const c = new Canvas(3, 8).fill(T("#0A1220", 0.9));
+      c.rect(1, 0, 1, 8, T("#1E3354"));
+      return c;
+    })(),
+    nineslice: [1, 2, 1, 2],
+  };
+  out.scroll_handle = {
+    canvas: (() => {
+      const c = new Canvas(4, 8);
+      for (let y = 0; y < 8; y++) c.rect(0, y, 4, 1, mix(T(TOKENS.cyan), T(TOKENS.blue), y / 7));
+      c.rect(0, 0, 1, 8, T("#FFFFFF", 0.35), true);
+      return c.roundCorners(1);
+    })(),
+    nineslice: [1, 2, 1, 2],
+  };
+  // section label underline used by list headers
+  out.section_line = {
+    canvas: (() => {
+      const c = new Canvas(16, 2);
+      for (let x = 0; x < 16; x++) c.rect(x, 0, 1, 1, mix(T(TOKENS.cyan), T(TOKENS.line), x / 15));
+      c.rect(0, 1, 16, 1, T("#000000", 0.25));
+      return c;
+    })(),
+    nineslice: [1, 0, 8, 0],
   };
   out.transparent = { canvas: new Canvas(4, 4).fill(CLEAR) };
   return out;

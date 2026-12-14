@@ -1,0 +1,212 @@
+{
+  "namespace": "dt_common",
+  "empty": {
+    "type": "panel",
+    "size": [0, 0]
+  },
+  "scroll_track": {
+    "type": "image",
+    "texture": "textures/dt/ui/scroll_track",
+    "size": [3, "100%"],
+    "layer": 3
+  },
+  "scroll_box": {
+    "type": "image",
+    "texture": "textures/dt/ui/scroll_handle",
+    "size": [4, "100%"],
+    "layer": 4
+  },
+  "scroll_box_touch": {
+    "type": "image",
+    "texture": "textures/dt/ui/scroll_handle",
+    "size": ["100%", "100%"],
+    "layer": 3,
+    "alpha": "@common.anim_scrollbar_box_fadeout"
+  },
+  "scroll@common.scrolling_panel": {
+    "$show_background": false,
+    "size": ["100%", "100%"],
+    "$scroll_size": [4, "100% - 4px"],
+    "$scrolling_pane_size": ["100% - 2px", "100%"],
+    "$scrolling_pane_offset": [0, 0],
+    "$scroll_bar_right_padding_size": [0, 0],
+    "$scroll_track_image_control": "dt_common.scroll_track",
+    "$scroll_box_mouse_image_control": "dt_common.scroll_box",
+    "$scroll_box_touch_image_control": "dt_common.scroll_box_touch"
+  },
+  "btn_icon": {
+    "type": "image",
+    "bindings": [
+      {
+        "binding_name": "#form_button_texture",
+        "binding_type": "collection",
+        "binding_collection_name": "form_buttons",
+        "binding_name_override": "#texture"
+      },
+      {
+        "binding_name": "#form_button_texture_file_system",
+        "binding_type": "collection",
+        "binding_collection_name": "form_buttons",
+        "binding_name_override": "#texture_file_system"
+      },
+      {
+        "binding_type": "view",
+        "source_property_name": "(not ((#texture = '') or (#texture = 'loading')))",
+        "target_property_name": "#visible"
+      }
+    ]
+  },
+  "btn_icon_slot": {
+    "type": "panel",
+    "$slot_size": [20, "100%"],
+    "$icon_size": [16, 16],
+    "size": "$slot_size",
+    "bindings": [
+      {
+        "binding_type": "view",
+        "source_control_name": "icon",
+        "resolve_sibling_scope": true,
+        "source_property_name": "(not (#texture = ''))",
+        "target_property_name": "#visible"
+      }
+    ],
+    "controls": [
+      {
+        "icon@dt_common.btn_icon": {
+          "size": "$icon_size",
+          "layer": 3
+        }
+      }
+    ]
+  },
+  "btn@common.button": {
+    "$pressed_button_name": "button.form_button_click",
+    "$t_default|default": "textures/dt/ui/btn_default",
+    "$t_hover|default": "textures/dt/ui/btn_hover",
+    "$t_pressed|default": "textures/dt/ui/btn_pressed",
+    "$t_locked|default": "textures/dt/ui/btn_locked",
+    "$btn_content|default": "dt_common.empty",
+    "$state_layer|default": 1,
+    "$content_layer|default": 2,
+    "locked_control": "locked",
+    "default_control": "default",
+    "hover_control": "hover",
+    "pressed_control": "pressed",
+    "bindings": [
+      {
+        "binding_type": "collection_details",
+        "binding_collection_name": "form_buttons"
+      },
+      {
+        "binding_name": "#form_button_text",
+        "binding_type": "collection",
+        "binding_collection_name": "form_buttons"
+      },
+      {
+        "binding_type": "view",
+        "source_property_name": "((#form_button_text - '§v§j') = #form_button_text)",
+        "target_property_name": "#enabled"
+      }
+    ],
+    "controls": [
+      {
+        "default": {
+          "type": "image",
+          "texture": "$t_default",
+          "size": ["100%", "100%"],
+          "layer": "$state_layer"
+        }
+      },
+      {
+        "hover": {
+          "type": "image",
+          "texture": "$t_hover",
+          "size": ["100%", "100%"],
+          "layer": "$state_layer"
+        }
+      },
+      {
+        "pressed": {
+          "type": "image",
+          "texture": "$t_pressed",
+          "size": ["100%", "100%"],
+          "layer": "$state_layer"
+        }
+      },
+      {
+        "locked": {
+          "type": "image",
+          "texture": "$t_locked",
+          "size": ["100%", "100%"],
+          "layer": "$state_layer"
+        }
+      },
+      {
+        "content@$btn_content": {
+          "layer": "$content_layer"
+        }
+      }
+    ]
+  },
+  "close@common.button": {
+    "size": [18, 18],
+    "$pressed_button_name": "button.menu_exit",
+    "locked_control": "",
+    "default_control": "default",
+    "hover_control": "hover",
+    "pressed_control": "pressed",
+    "$button_tts_header": "accessibility.button.close",
+    "controls": [
+      {
+        "default": {
+          "type": "image",
+          "texture": "textures/dt/ui/btn_default",
+          "size": ["100%", "100%"],
+          "layer": 1
+        }
+      },
+      {
+        "hover": {
+          "type": "image",
+          "texture": "textures/dt/ui/btn_danger_hover",
+          "size": ["100%", "100%"],
+          "layer": 1
+        }
+      },
+      {
+        "pressed": {
+          "type": "image",
+          "texture": "textures/dt/ui/btn_danger_pressed",
+          "size": ["100%", "100%"],
+          "layer": 1
+        }
+      },
+      {
+        "glyph": {
+          "type": "image",
+          "texture": "textures/dt/icons/close",
+          "size": [10, 10],
+          "layer": 2
+        }
+      }
+    ]
+  },
+  "divider": {
+    "type": "image",
+    "texture": "textures/dt/ui/divider",
+    "size": ["100%", 1]
+  },
+  "section_line": {
+    "type": "image",
+    "texture": "textures/dt/ui/section_line",
+    "size": ["100%", 2]
+  },
+  "spacer_2": {
+    "type": "panel",
+    "size": ["100%", 2]
+  },
+  "spacer_4": {
+    "type": "panel",
+    "size": ["100%", 4]
+  }
+}

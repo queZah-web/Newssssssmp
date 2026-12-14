@@ -22,14 +22,16 @@ export interface CurrencyDef {
   readonly icon: string;
   /** Hard balance ceiling (inflation and overflow guard). */
   readonly cap: number;
+  /** Can be sent to other players. Soulbound currencies are earned, never traded. */
+  readonly transferable: boolean;
 }
 
 export const CURRENCIES: Readonly<Record<CurrencyId, CurrencyDef>> = {
-  cr: { id: "cr", glyph: "", color: "§b", icon: "textures/dt/icons/currency_credits", cap: 999_999_999_999 },
-  pc: { id: "pc", glyph: "", color: "§u", icon: "textures/dt/icons/currency_premium", cap: 99_999_999 },
-  at: { id: "at", glyph: "", color: "§6", icon: "textures/dt/icons/currency_ancient", cap: 9_999_999 },
-  dc: { id: "dc", glyph: "", color: "§3", icon: "textures/dt/icons/currency_dimension", cap: 999_999_999 },
-  et: { id: "et", glyph: "", color: "§d", icon: "textures/dt/icons/currency_event", cap: 9_999_999 },
+  cr: { id: "cr", glyph: "", color: "§b", icon: "textures/dt/icons/currency_credits", cap: 999_999_999_999, transferable: true },
+  pc: { id: "pc", glyph: "", color: "§u", icon: "textures/dt/icons/currency_premium", cap: 99_999_999, transferable: true },
+  at: { id: "at", glyph: "", color: "§6", icon: "textures/dt/icons/currency_ancient", cap: 9_999_999, transferable: false },
+  dc: { id: "dc", glyph: "", color: "§3", icon: "textures/dt/icons/currency_dimension", cap: 999_999_999, transferable: true },
+  et: { id: "et", glyph: "", color: "§d", icon: "textures/dt/icons/currency_event", cap: 9_999_999, transferable: false },
 };
 
 export function isCurrencyId(x: unknown): x is CurrencyId {

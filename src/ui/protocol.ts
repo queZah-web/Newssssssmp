@@ -75,6 +75,8 @@ export const HUD = {
   DATA: "§v§h",
   POS_LEFT: "§v§h§0",
   POS_RIGHT: "§v§h§1",
+  /** HUD chip hidden (player turned the HUD off) */
+  OFF: "§v§h§8",
   /** transient toast */
   TOAST: "§v§t",
 } as const;
@@ -103,9 +105,9 @@ export function buttonPrefix(kind: Kind, flags: ButtonFlags = {}): string {
   return s + RESET;
 }
 
-export function hudPrefix(position: 0 | 1, parity: boolean): string {
+export function hudPrefix(position: 0 | 1, parity: boolean, hidden = false): string {
   // parity flips an invisible trailing code so identical content still re-triggers the HUD
-  return MARK + (position === 0 ? HUD.POS_LEFT : HUD.POS_RIGHT) + (parity ? "§f" : "§7") + RESET;
+  return MARK + (position === 0 ? HUD.POS_LEFT : HUD.POS_RIGHT) + (hidden ? HUD.OFF : "") + (parity ? "§f" : "§7") + RESET;
 }
 
 export function toastPrefix(tone: Tone): string {

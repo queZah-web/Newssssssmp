@@ -1,0 +1,3 @@
+{
+  "ui_defs": ["ui/dt/dt_common.json", "ui/dt/dt_forms.json", "ui/dt/dt_hud.json"]
+}
